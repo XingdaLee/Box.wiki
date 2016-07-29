@@ -97,6 +97,19 @@ bittons的形式：
   ]
 ```
 
+## ActionSheetIOS
+
+[查看效果图](./images/ActionSheetIOS.png)
+
+**主要技术**
+
+*ActionSheetIOS*
+
+* `showActionSheetWithOptions(options,callback):` 弹出分类菜单（如拨打电话和发送短信等),options可以是数组
+
+* `showShareActionSheetWithOptions(options,failureCallback,successCallback):` 分享弹出窗（如邮件分享和copy）；
+主要用于分享url，`options` 是一个对象，`failureCallback` 失败的回调函数，`successCallback`回调成功的函数
+
 # 其他
 
 ## CSS:
