@@ -72,6 +72,31 @@
 
 * `popToTop():` 回到最上层视图
 
+## AlertIOS
+
+**主要技术**
+
+*AlertIOS*
+
+* `alert(title,message,buttons):` 普通对话框，其中butons是数组
+
+* `prompt(title,value,buttons):` 输入对话框，其中butons是数组
+
+bittons的形式：
+
+```
+  [
+    {
+      text:"按钮显示的字符串",
+      onPress:function(){
+        //事件
+      }
+    }
+  ]
+```
+
+
+
 # 其他
 
 ## CSS:
