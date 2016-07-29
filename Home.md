@@ -74,7 +74,7 @@
 
 ## AlertIOS
 
-[查看效果图](./images/alertios.png)
+[查看效果图](./images/alertIos.png)
 
 **主要技术**
 
