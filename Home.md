@@ -9,7 +9,7 @@
 
 **主要技术**
 
-*Text组件（p102）*
+*Text组件（p102）:*
 
 * `onPress:`* 手指按下时触摸事件
 * `numberOfLines:` 属性值是数字，超过用省略号表示
@@ -21,7 +21,7 @@
 
 **主要技术**
 
-*1. NavigatorIOS组件(p109)*
+*NavigatorIOS组件(p109):*
 
 * `barTintColor:` 导航条的背景颜色
 
@@ -78,7 +78,7 @@
 
 **主要技术**
 
-*AlertIOS*
+*AlertIOS:*
 
 * `alert(title,message,buttons):` 普通对话框，其中butons是数组
 
@@ -103,12 +103,60 @@ buttons的形式：
 
 **主要技术**
 
-*ActionSheetIOS*
+*ActionSheetIOS:*
 
 * `showActionSheetWithOptions(options,callback):` 弹出分类菜单（如拨打电话和发送短信等),options可以是数组
 
 * `showShareActionSheetWithOptions(options,failureCallback,successCallback):` 分享弹出窗（如邮件分享和copy）；
 主要用于分享url，`options` 是一个对象，`failureCallback` 失败的回调函数，`successCallback`回调成功的函数
+
+## PixelRatio
+
+**主要技术**
+
+*PixelRatio:*
+
+* `get():` 获取像素密度
+
+```
+PixelRatio.get()===2
+  iphone 4,4s
+  iphone 5,5c,5s
+  iphone 6
+
+PixelRatio.get()===3
+  iphone6 Plus
+
+......
+```
+
+* `getPixelSizeForLayoutSize(number):` 获取一个布局元素的像素大小，返回值是一个四舍五入的整型
+
+```
+function getPixelSizeForLayoutSize(layoutSize){
+  return Math.round(layoutSize * PixelRatio.get());
+}
+```
+
+* `getFontScale():` 获取字体比例，只支持安卓，ios是默认的像素密度
+
+```
+function getFontScale(){
+  return Dimensions.get('window').fontScale || PixelRatio.get();
+}
+```
+
+* `自适应图片`
+
+希望图片可以在普通和高清的设备上都能用，需要获取图片的真实像素，可以使用`PixelRatio.getPixelSizeForLayoutSize`来实现，
+即：Math.round(layoutSize * PixelRatio.get())，如下面的示例代码，根据自己的需要来修改：
+
+```
+var image=getImage({
+    width:PixelRatio.getPixelSizeForLayoutSize(300),
+    height:PixelRatio.getPixelSizeForLayoutSize(200),
+})
+```
 
 # 其他
 
