@@ -84,7 +84,7 @@
 
 * `prompt(title,value,buttons):` 输入对话框，其中butons是数组
 
-bittons的形式：
+buttons的形式：
 
 ```
   [
