@@ -5,7 +5,7 @@
 
 ### wangyi
 
-[查看图片](./images/wangyi.png)
+[查看效果图](./images/wangyi.png)
 
 **主要技术**
 
@@ -74,6 +74,8 @@
 
 ## AlertIOS
 
+[查看效果图](./images/alertios.png)
+
 **主要技术**
 
 *AlertIOS*
@@ -94,8 +96,6 @@ bittons的形式：
     }
   ]
 ```
-
-
 
 # 其他
 
