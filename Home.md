@@ -112,6 +112,8 @@ buttons的形式：
 
 ## PixelRatio
 
+[查看效果图](./images/PixelRatio.png)
+
 **主要技术**
 
 *PixelRatio:*
