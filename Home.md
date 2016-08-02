@@ -167,8 +167,7 @@ var image=getImage({
 
 * `setStyle(style,animated):` (old)设置状态栏的样式,style是字符串，参数是`default`和`light-content`，animated可选参数,true为有动画，false反之
 
-* `setHidden(hidden,animated):` 隐藏状态栏（时间，wifi等顶部那一栏）,true为隐藏，false反之。nimated可选参数,true为
-有动画，false反之
+* `setHidden(hidden,animated):` 隐藏状态栏（时间，wifi等顶部那一栏）,true为隐藏，false反之。nimated可选参数,true为有动画，false反之
 
 * `setNetworkActivityIndicatorVisible(visible):` boolean类型，true显示wifi旁边的小圈圈，false反之
 
@@ -189,6 +188,53 @@ StatusBarIOS.setHidden(false);
 StatusBar.setBarStyle('default',true);
 StatusBar.setNetworkActivityIndicatorVisible(true);
 StatusBar.setHidden(false);
+
+```
+
+##NetInfo
+
+* `isConnected:` 网络是否连接
+
+* `fetch():` 获取当前网络状态
+
+* `addEventListener(eventName,handler):` 添加事件监听
+
+* `removeEventListener(eventName,handler):` 删除事件监听
+
+其中，网络状态主要有一下的几个类型：
+
+* `none:` 离线
+
+* `wifi:` WIFI在线
+
+* `cell:` 3G,WiMax或者LTE
+
+* `unknown:` 错误情况，网络状态未知
+
+```
+
+// 获取连接类型
+NetInfo.fetch().done(function(reachability){
+  // reachability==wifi
+  alert("当前网络状态:"+ reachability);
+});
+// 获取是否连接
+NetInfo.isConnected.fetch().done(function(isConnected){
+  if(isConnected===true){
+    alert('获取是否连接: 已连接');
+  }else {
+    alert('获取是否连接: 未连接');
+  }
+});
+// 添加网络状态变化监听
+NetInfo.addEventListener('change',function(reachability){
+  alert('网络状态变化监听:' + reachability);
+});
+
+// 监听获取是否连接
+NetInfo.isConnected.addEventListener('change',function(isConnected){
+  alert('监听获取是否连接:' + isConnected);
+});
 
 ```
 
