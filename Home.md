@@ -159,6 +159,38 @@ var image=getImage({
     height:PixelRatio.getPixelSizeForLayoutSize(200),
 })
 ```
+##StatusBarIOS
+
+> StatusBarIOS已经过时了，目前使用StatusBar来代替
+
+###old(StatusBarIOS):
+
+* `setStyle(style,animated):` (old)设置状态栏的样式,style是字符串，参数是`default`和`light-content`，animated可选参数,true为有动画，false反之
+
+* `setHidden(hidden,animated):` 隐藏状态栏（时间，wifi等顶部那一栏）,true为隐藏，false反之。nimated可选参数,true为
+有动画，false反之
+
+* `setNetworkActivityIndicatorVisible(visible):` boolean类型，true显示wifi旁边的小圈圈，false反之
+
+```
+// StatusBarIOS.setStyle('light-content');
+StatusBarIOS.setStyle('default',true);
+StatusBarIOS.setNetworkActivityIndicatorVisible(true);
+StatusBarIOS.setHidden(false);
+
+```
+
+###new(StatusBar),推荐使用:
+
+* `setBarStyle(style,animated):` 参数含义同setStyle
+
+```
+// StatusBar.setBarStyle('light-content');
+StatusBar.setBarStyle('default',true);
+StatusBar.setNetworkActivityIndicatorVisible(true);
+StatusBar.setHidden(false);
+
+```
 
 # 其他
 
