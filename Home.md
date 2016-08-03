@@ -213,6 +213,34 @@ StatusBar.setHidden(false);
 
 ```
 
+##CameraRoll
+
+//警告：CameraRoll.saveImageWithTag(tag, success, error) is deprecated.  Use the returned Promise instead
+
+应该把：
+
+```
+CameraRoll.getPhotos(fetchParams,function(data){
+  //doing...
+},function(){
+  alert('获取照片失败');
+});
+
+```
+
+改为：
+
+```
+CameraRoll.getPhotos(fetchParams).done(function(data){
+  //doing...
+},function(){
+  alert('获取照片失败');
+});
+
+```
+saveImageWithTag同理
+
+
 // 获取连接类型
 NetInfo.fetch().done(function(reachability){
   // reachability==wifi
@@ -252,7 +280,18 @@ flex:1所有灵活的项目都带有相同的长度，忽略它们的内容
 opacity: 0.7 属性设置元素的不透明级别
 
 ## React:
-resizeMode="contain"图片自适应所在容器中
+
+Image的属性： * `resizeMode`
+
+```
+// resizeMode="contain"
+cover:等比拉伸
+
+stretch:保持原有大小
+
+contain:图片自适应所在容器中
+
+```
 
 numberOfLines标题最多显示两行.多的用省略号表示
 
