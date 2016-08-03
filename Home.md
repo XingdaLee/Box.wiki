@@ -213,7 +213,7 @@ StatusBar.setHidden(false);
 
 ```
 
-##CameraRoll
+#CameraRoll
 
 //警告：CameraRoll.saveImageWithTag(tag, success, error) is deprecated.  Use the returned Promise instead
 
