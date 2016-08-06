@@ -266,6 +266,20 @@ CameraRoll.getPhotos(fetchParams).done(function(data){
 
 saveImageWithTag同理
 
+##Swiper
+
+* `showsButtons:` 默认false，为true时显示左右滑动的提示按钮
+
+* `horizontal:` 默认true，为false时竖排滑动
+
+* `loop:` 默认true，为false时不循环滑动
+
+* `autoplay:` 默认false,为true时自动轮播
+
+* `height:` 默认全屏，如果设置为height={200}时，会缩小容器高度
+
+详情：https://github.com/leecade/react-native-swiper
+
 # 其他
 
 ## CSS:
